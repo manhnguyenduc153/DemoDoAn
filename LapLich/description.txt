@@ -1,0 +1,22 @@
+﻿B1: Duyệt qua tất cả các vùng input (Teacher, Course, Room) để định nghĩa ra các biến binary theo dạng Xt,c,r - Binary vì value các biến này chỉ cần biết là True or False
+
+B2: Thêm ràng buộc để loại bỏ các biến value = 0, tập xác định cho các biến được định nghĩa ra ở đây sẽ thuộc {0,1}. 1 là thỏa mãn, 0 là không thỏa mãn. Nếu không có bước này, thì tập xác định các biến để xếp lịch sẽ lớn nhân lên theo cấp số nhân. Nếu tạo các biến vô nghĩa, Solver của GG Or tool vẫn phải xử lý hết => Quyết định hiệu năng của engine
+
+B3: Sau bước 2, đã biết được biến nào hợp lệ, biến nào không hợp lệ, khi này solver sẽ cần lọc ra nghiệm nào tốt nhất, trong vô vàn các biến hợp lệ được lọc ra.
+
+B4: Tìm một TỔ HỢP các biến
+thỏa constraints
+và có tổng objective tốt nhất - Bước này sẽ tính điểm NET (NET là 1 điểm dựa theo tiêu chí cần ưu tiên)
+
+
+
+B1. Tạo ra các tổ hợp biến, đây là tổ hợp biến thể hiện cho tất cả khả năng xảy ra, trong bài toán này là khả năng tất cả lịch cho giáo viên xếp vào 1 lớp được xảy ra (bao gồm cả việc duplicate slot, hay giáo viên không tốt, …)
+
+B2. Tạo ra các ràng buộc, là 1 phương trình, sao cho tổng các nghiệm = 1 (là thỏa mãn) = 0 (ktm) để lọc ra những slot lịch không phù hợp theo tiêu chí
+
+B3: Đưa tập hợp biến kia về list, sau đó tính điểm NET theo tiêu chí (lúc này vẫn là đưa 1 phương trình vào LinearExpr để build, chưa ra output)
+
+B4: Solve, là kết quả khi thực hiện chuỗi hành đồng 1,2,3 để chọn ra được lịch học thỏa mãn điều kiện và đã được tối ưu dựa theo điểm NET
+
+=>có nghĩa là sumWeight đến cuối là đưa ra 1 điểm tổng, nó thể hiện được vô số trường hợp lịch được lên, sao cho tổng net đã được lớn nhất
+
